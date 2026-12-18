@@ -1,12 +1,14 @@
 #ifndef PROBABILITY_H
 #define PROBABILITY_H
 
-#include <cassert>
-unsigned long long factorial(unsigned int x) {
-  assert(x >= 1 && "X must be >=1");
-  if (x == 1)
+inline unsigned long long factorial(int x) {
+  assert(x >= 0 && "X must be >= 0");
+  assert(x <= 20 && "factorial overflow");
+
+  if (x == 0)
     return 1;
-  return x * factorial(x - 1);
+
+  return static_cast<unsigned long long>(x) * factorial(x - 1);
 }
 
 #endif
